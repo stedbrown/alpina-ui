@@ -48,6 +48,26 @@ In a 952 px container, the largest grid allocates 64 px to the two margins and 2
 
 ## Use the grid in a project
 
+### Rearrange named fields by container width
+
+Give `Grid` a `fields` object to set a reading layout for a narrow column and a different arrangement when space permits. Each array contains one string per row. Repeated names span a rectangle and a dot leaves a cell empty. Use the same names at every size and put the children in their intended reading and keyboard order. The medium layout starts at 36rem and the large layout at 54rem. Each omitted size inherits the preceding matrix.
+
+```tsx
+<Grid fields={{
+  small: ['title', 'date', 'place'],
+  medium: ['title title', 'date place'],
+  large: ['title title date place'],
+}}>
+  <GridItem field="title"><Typography as="h2" variant="display">Open form</Typography></GridItem>
+  <GridItem field="date"><Typography>12 June</Typography></GridItem>
+  <GridItem field="place"><Typography>Lugano</Typography></GridItem>
+</Grid>
+```
+
+Rows follow their content. Set `rows` for equal tracks when every size has that row count. Add `guides` or `ruler` to inspect the active matrix. A single array still stacks the fields on small screens. For user-editable layouts, `defineGridFields(fields)` returns the supplied object on success and throws a `TypeError` for invalid matrices. [Try Grid studio](https://alpinaui.com/blocks/grid-studio/)
+
+Use `<GridItem rule="section">` to mark the start of a section on the same axis as the text below. A `hairline` separates peer entries. Both take their color from the local ink. For an intentionally set title, `<Typography as="h2" variant="poster" preserveLines>{'Open\nform'}</Typography>` keeps the break between the words while allowing longer lines to reflow.
+
 ### Choose the typeface
 
 Alpina's default uses the installed Helvetica Neue, Helvetica or Arial. To use the same grotesque across Windows, Android and Apple devices, import the optional Inter font sheet alongside the component styles. Inter's tall lowercase letters stay legible at the 12 px caption size. Its variable weight axis covers the 400, 600 and 650 weights in Alpina's hierarchy. Table cells, CHF amounts and Swiss dates request tabular figures so changing a digit preserves its column width. [Inter project](https://rsms.me/inter/)

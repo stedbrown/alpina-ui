@@ -3,7 +3,13 @@ import { Slot, type SlottedSignature } from './slot.js'
 import './grid.css'
 export { GridSpecimen, observeGridSpecimen, type GridMeasurements, type GridSpecimenProps } from './grid-specimen.js'
 
-export type GridFields = 'thirds' | 'five-seven' | readonly string[]
+/** Named areas at each container width. Omitted sizes inherit the preceding layout. */
+export interface ResponsiveGridFields {
+  small: readonly string[]
+  medium?: readonly string[]
+  large?: readonly string[]
+}
+export type GridFields = 'thirds' | 'five-seven' | readonly string[] | ResponsiveGridFields
 function fieldName(name: string) {
   if (!/^[a-zA-Z][\w-]*$/.test(name)) throw new TypeError('Grid field names must start with a letter and contain letters, numbers, underscores or hyphens.')
   return 'al-field-' + name
@@ -27,12 +33,26 @@ function fieldMatrix(lines: readonly string[]) {
     if (area.count !== (area.right - area.left + 1) * (area.bottom - area.top + 1))
       throw new TypeError('Grid field "' + name + '" must form a rectangle.')
   }
-  return { columns, template, rows: cells.length }
+  return { columns, template, rows: cells.length, names: [...areas.keys()].sort().join(' ') }
 }
 function positiveTrack(value: number | undefined) {
   if (value !== undefined && (!Number.isSafeInteger(value) || value < 1))
     throw new RangeError('Grid row counts, starts and spans must be positive integers.')
   return value
+}
+function responsiveMatrices(fields: ResponsiveGridFields) {
+  const small = fieldMatrix(fields.small)
+  const medium = fields.medium ? fieldMatrix(fields.medium) : small
+  const large = fields.large ? fieldMatrix(fields.large) : medium
+  if (small.names !== medium.names || small.names !== large.names)
+    throw new TypeError('Responsive grid fields must use the same area names at every size.')
+  return { small, medium, large }
+}
+
+/** Validate editable matrices before applying them. Returns the supplied fields or throws a TypeError. */
+export function defineGridFields<const T extends ResponsiveGridFields>(fields: T): T {
+  responsiveMatrices(fields)
+  return fields
 }
 export interface GridProps extends HTMLAttributes<HTMLDivElement> {
   guides?: boolean
@@ -50,7 +70,7 @@ export interface GridProps extends HTMLAttributes<HTMLDivElement> {
   ruler?: boolean
   /** Equal-height row tracks from the medium container breakpoint. */
   rows?: number
-  /** Named lead/detail fields or a matrix of space-separated rectangular area names. */
+  /** Lead/detail preset, a desktop matrix, or named areas at each container breakpoint. */
   fields?: GridFields
 }
 export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
@@ -71,32 +91,45 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
   },
   ref,
 ) {
-  const matrix = fields && typeof fields !== 'string' ? fieldMatrix(fields) : undefined
+  const responsive = fields && typeof fields === 'object' && 'small' in fields ? fields : undefined
+  const matrix = Array.isArray(fields) ? fieldMatrix(fields) : undefined
+  const { small, medium, large } = responsive ? responsiveMatrices(responsive) : {}
   const columns = matrix?.columns ?? 12
   const rowCount = positiveTrack(rows) ?? matrix?.rows
   if (matrix && rowCount !== matrix.rows) throw new RangeError('Grid rows must match the number of rows in fields.')
+  if (rowCount && small && [small, medium, large].some(layout => layout?.rows !== rowCount))
+    throw new RangeError('Grid rows must match the number of rows at every size.')
   const trackStyle = {
     '--al-field-columns': fields ? columns : undefined,
     '--al-grid-rows': rowCount,
     '--al-field-areas': matrix?.template,
+    ...(small && medium && large && {
+      '--al-areas-s': small.template, '--al-areas-m': medium.template, '--al-areas-l': large.template,
+      '--al-cols-s': small.columns, '--al-cols-m': medium.columns, '--al-cols-l': large.columns,
+    }),
   } as CSSProperties
-  const tracks = ruler || guides ? Array.from({ length: Math.max(4, columns) }, (_, i) => i) : []
+  const trackCount = small && medium && large ? Math.max(small.columns, medium.columns, large.columns) : Math.max(4, columns)
+  const tracks = ruler || guides ? Array.from({ length: trackCount }, (_, i) => i) : []
+  const trackProps = (i: number) => small && medium && large ? {
+    'data-track-s': i < small.columns || undefined, 'data-track-m': i < medium.columns || undefined,
+    'data-track-l': i < large.columns || undefined,
+  } : { 'data-field-track': fields !== undefined && i < columns || undefined }
   return createElement(
     Element,
     { ...props, ref, 'data-entrance': entrance, 'data-space': space, 'data-surface': surface, className: ('al-layout ' + className).trim() },
     <div className="al-grid" data-width={width} data-align={align} data-guides={guides || undefined}
-      data-fields={matrix ? 'matrix' : typeof fields === 'string' ? fields : undefined}
+      data-fields={responsive ? 'responsive' : matrix ? 'matrix' : typeof fields === 'string' ? fields : undefined}
       data-rows={rowCount} style={trackStyle}>
       {children}
       {ruler && (
         <div className="al-grid-ruler" aria-hidden="true">
-          {tracks.map(i => <span key={i} data-field-track={fields !== undefined && i < columns || undefined}>{i + 1}</span>)}
+          {tracks.map(i => <span key={i} {...trackProps(i)}>{i + 1}</span>)}
         </div>
       )}
       {guides && (
         <div className="al-grid-guides" id={props.id ? props.id + '-guides' : undefined} aria-hidden="true">
           {tracks.map(i => (
-            <i key={i} data-field-track={fields !== undefined && i < columns || undefined} />
+            <i key={i} {...trackProps(i)} />
           ))}
         </div>
       )}
@@ -107,6 +140,8 @@ type Span4 = 1 | 2 | 3 | 4
 type Span8 = Span4 | 5 | 6 | 7 | 8
 type Span12 = Span8 | 9 | 10 | 11 | 12
 export interface GridItemProps extends HTMLAttributes<HTMLDivElement> {
+  /** A typographic rule aligned with this field. Its ink follows the local surface. */
+  rule?: 'hairline' | 'section'
   /** Apply position and subgrid to a single child, such as Card. */
   asChild?: boolean
   /** Group several items into one beat of the parent grid’s entrance sequence. */
@@ -125,6 +160,7 @@ export interface GridItemProps extends HTMLAttributes<HTMLDivElement> {
 export const GridItem = forwardRef<HTMLDivElement, GridItemProps>(function GridItem(
   {
     start,
+    rule,
     asChild = false,
     entranceStep,
     field,
@@ -148,6 +184,7 @@ export const GridItem = forwardRef<HTMLDivElement, GridItemProps>(function GridI
       className={('al-grid-item ' + className).trim()}
       data-entrance-step={entranceStep}
       data-field={field}
+      data-rule={rule}
       data-subgrid={subgrid}
       style={
         {

@@ -3,6 +3,7 @@ import { Grid, GridItem, Icon, Separator, Stack, TextLink, Typography } from 'al
 import { Footer, Masthead, PageHeading } from './pages.js'
 
 export const blocks = [
+  { slug: 'grid-studio', title: 'Grid studio', detail: 'Compose a cover, spread or index at three container sizes. Download the layout as editable React source.' },
   { slug: 'login', title: 'Login', detail: 'An email and password form with validation, submission state and an application sign-in callback.' },
   { slug: 'dashboard', title: 'Dashboard', detail: 'An invoice ledger with a reporting period, a chart and a sortable table of CHF amounts.' },
   { slug: 'account-settings', title: 'Account settings', detail: 'Edit a profile, choose a language and save email preferences. Discard changes to recover the last saved values.' },
@@ -16,7 +17,7 @@ export function Blocks() {
   return <>
     <Masthead current="blocks" />
     <PageRegion as="main" id="content" tabIndex={-1}>
-      <PageHeading title="Page blocks" summary="Five complete React pages. Try a page, then copy its source with the CLI." />
+      <PageHeading title="Page blocks" summary="Try a complete React page, then copy its source or start a project with the CLI." />
       {blocks.map(block => <Grid key={block.slug} as="article" width="site" space="compact">
         <GridItem><Separator /></GridItem>
         <GridItem medium={4} large={7}><Typography as="h2" variant="display"><TextLink variant="quiet" href={'/blocks/' + block.slug + '/'}>{block.title}</TextLink></Typography></GridItem>

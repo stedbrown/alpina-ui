@@ -1,6 +1,6 @@
 # Erste Schritte
 
-Alpina UI 1.0.0-rc.7 enthält 97 installierbare React-Komponenten und fünf kopierbare Seiten. Das Paket liefert ESM-Module, TypeScript-Deklarationen, Stylesheets und bearbeitbaren Quellcode. Die Einführung und der Leitfaden zur Schweiz sind auch auf Deutsch, Französisch und Italienisch verfügbar. Das Adressformular bietet Feldbezeichnungen und Fehlermeldungen in allen vier Landessprachen.
+Alpina UI 1.0.0-rc.8 enthält 98 installierbare React-Komponenten und sechs kopierbare Seiten. Das Paket liefert ESM-Module, TypeScript-Deklarationen, Stylesheets und bearbeitbaren Quellcode. Die Einführung und der Leitfaden zur Schweiz sind auch auf Deutsch, Französisch und Italienisch verfügbar. Das Adressformular bietet Feldbezeichnungen und Fehlermeldungen in allen vier Landessprachen.
 
 <!-- alpina-download -->
 
@@ -16,7 +16,7 @@ Installiere das Paket von npm in einem Projekt mit React 18.2 oder 19 und Node.j
 npm install alpina-ui@next
 ```
 
-Das Portal stellt jede Version zusätzlich als Archiv mit SHA‑512-Prüfsumme bereit. Die URL legt die genaue Version im Lockfile fest: `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.7.tgz`. Hast du das Archiv bereits heruntergeladen, führe `npm install ./alpina-ui-1.0.0-rc.7.tgz` in seinem Verzeichnis aus. Importiere das CSS einmal am Einstiegspunkt der Anwendung. Die JavaScript-Module lassen sich auch auf dem Server ausführen.
+Das Portal stellt jede Version zusätzlich als Archiv mit SHA‑512-Prüfsumme bereit. Die URL legt die genaue Version im Lockfile fest: `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.8.tgz`. Hast du das Archiv bereits heruntergeladen, führe `npm install ./alpina-ui-1.0.0-rc.8.tgz` in seinem Verzeichnis aus. Importiere das CSS einmal am Einstiegspunkt der Anwendung. Die JavaScript-Module lassen sich auch auf dem Server ausführen.
 
 ```tsx
 import "alpina-ui/styles.css"
@@ -96,6 +96,8 @@ export function Attachments() {
 ```
 
 ## Laufzeit und Barrierefreiheit
+
+Mit `alpina search Buchhaltungstabelle` findest du eine Komponente und den zugehörigen Kopierbefehl. Mit `alpina create mein-studio` erstellst du eine Seite. In Grid studio ordnest du Titel, Heftnummer und Text an, prüfst verschiedene Breiten und lädst die React-Komponente herunter. Speichere die Projektdatei, um später weiterzuarbeiten. [Grid studio öffnen](https://alpinaui.com/blocks/grid-studio/)
 
 Das Beispiel für Next.js 16 stellt zwei öffentliche Musterrechnungen unter `/invoices/[id]` mit Cache Components dar. Die Seite liefert IDs über `generateStaticParams()`, wartet auf dem Server auf die Routenparameter und übergibt die Daten an `InvoiceDocument`. Eine Client-Komponente steuert die Druckschaltfläche. Prüfe bei privaten Rechnungen die Berechtigung auf dem Server innerhalb einer Suspense-Grenze. [Rechnungsroute](https://github.com/stedbrown/alpina-ui/tree/main/integrations/next-app-router/app/invoices) · [Next.js-Routing](https://nextjs.org/docs/app/api-reference/functions/generate-static-params)
 

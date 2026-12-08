@@ -4,7 +4,7 @@
 
 ## Copy a block
 
-Use `alpina list` to see the component groups and five blocks. Their CLI names are `block/login`, `block/dashboard`, `block/account-settings`, `block/pricing` and `block/public-service`.
+Use `alpina list` to see the component groups and the available blocks, including `block/grid-studio`, `block/login`, `block/dashboard`, `block/account-settings`, `block/pricing` and `block/public-service`.
 
 ```sh
 npx --no-install alpina add block/login
@@ -14,6 +14,34 @@ npx --no-install alpina add block/account-settings button --dir src/design --dry
 The first command creates `components/alpina/blocks/login.tsx` and the MIT notice. Import the copied block from that path and load `alpina-ui/styles.css` once in your app. Blocks import their controls from the installed `alpina-ui` package. Open the copied file to change copy, data or event handlers. [Block gallery](https://alpinaui.com/blocks/)
 
 The second command previews a mixed selection. Its destination contains the block, the editable Button source and Button’s dependencies. Run the command again without `--dry-run` to write the missing files. The CLI reports locally edited files as `keep`. For source-only projects, `add --all` selects all standalone component entries. Add a block by name when your project also uses the package.
+
+## Start a project
+
+Start from an empty directory with npm and Node.js 22.12 or later.
+
+```sh
+npm exec --package=alpina-ui@next -- alpina create my-studio
+cd my-studio
+npm install
+npm run dev
+```
+
+The default project opens Grid studio. Use `alpina create my-ledger --block dashboard` to start with a different block. The project includes Vite, strict TypeScript, the editable block, self-hosted fonts and the exact Alpina package in `vendor/`. Project creation works offline. The first install needs the other npm dependencies. Run `npm run build` to typecheck and produce the production site in `dist/`.
+
+Grid studio lets you edit five text fields, choose a composition and surface, inspect its column guides and preview it at a fixed width. Open **Edit grid areas** to draw a different matrix for each container size. Apply the grid to check its rectangles and field names. **Download React component** produces a standalone React component that uses the public Alpina grid. The **View React source** disclosure includes a copy action. [Open Grid studio](https://alpinaui.com/blocks/grid-studio/)
+
+To continue editing a composition later, open **Save or open an editable project** and save it. The JSON includes the text, surface and applied grid areas. Open it in another copy of Grid studio to restore the composition. Files are read on the device.
+
+## Find a component by task
+
+The installed CLI searches the same offline vocabulary as the catalog's MCP server. Use English, German, French, Italian or Romansh. The first result includes its copy command and documentation link.
+
+```sh
+alpina search tabella contabile
+alpina search "boîte de dialogue" --json
+```
+
+The JSON array includes each component's name, group, summary, package import path, documentation URL and copy command. An empty array means no components matched.
 
 ## Copy the public service form
 

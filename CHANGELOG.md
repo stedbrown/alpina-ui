@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-rc.8 · 8 December 2026
+
+- **Public API** GridItem accepts section rules and hairlines, and Typography can preserve authored line breaks. Grid studio uses both for an asymmetric cover with a red issue number and ruled publication details. Editable project files reopen on another device. Grid studio includes English and Italian controls.
+- **Public API** `alpina search` finds components by name or task in five languages. Add `--json` for ranked, machine-readable results with import paths and copy commands.
+
+- **Public API** Grid accepts named field matrices for small, medium and large containers. Validate editable areas with `defineGridFields`. Existing presets and single matrices keep their layout. Grid studio lets you design a responsive page, edit its text and export the composition as React source.
+- **Public API** `alpina create my-studio` builds an editable Vite and TypeScript project from Grid studio or any installed page block. The project carries the exact Alpina archive used to create it.
 
 - **Stable** BarChart, LineChart, Sparkline, ChartTable, GridOverlay and UidInput join the 1.x compatibility guarantee.
 - **Public API** Charts accept `locale` for their default labels in the four national languages and English. Values use Swiss digit grouping by default, such as 12’500.5. A missing reading keeps its place in a single series: the line breaks, the bar is left out and the table shows a dash.

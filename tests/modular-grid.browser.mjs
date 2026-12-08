@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { chromium } from 'playwright-core'
-import { Card, Grid, GridItem, Typography } from 'alpina-ui'
+import { Card, Grid, GridItem, Typography, defineGridFields } from 'alpina-ui'
 
 const css = await readFile(new URL('../dist/styles.css', import.meta.url), 'utf8')
 const render = (props, ...items) => renderToStaticMarkup(h(Grid, props, ...items))
@@ -21,6 +21,8 @@ for (const [fields, problem] of [
 ]) assert.throws(() => render({ fields }), problem)
 assert.throws(() => render({ rows: 0 }), /positive/)
 assert.throws(() => render({ rows: 1, fields: ['one', 'two'] }), /must match/)
+assert.throws(() => defineGridFields({ small: ['title'], medium: ['new'] }), /same area names/)
+assert.throws(() => render({ rows: 1, fields: { small: ['a b'], large: ['a', 'b'] } }), /every size/)
 const executablePath = process.env.CHROME_PATH ?? process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
 const browser = await chromium.launch(executablePath ? { executablePath }
   : existsSync(chromium.executablePath()) ? {} : { channel: 'chrome' })
@@ -68,6 +70,22 @@ try {
   compare(venue.x, title.x)
   compare(date.height, venue.y - title.y + venue.height)
   assert.ok(venue.width < title.width)
+  for (const medium of [undefined, ['a a b']]) {
+    const fields = defineGridFields({ small: ['a', 'b'], medium, large: ['a b . .'] })
+    await page.setContent('<style>' + css + '</style><main>' +
+      render({ fields, guides: true, ruler: true }, item('a', 'First'), item('b', 'Second')) + '</main>')
+    for (const [width, tracks] of [[320, 1], [575, 1], [576, medium ? 3 : 1], [863, medium ? 3 : 1], [864, 4]]) {
+      await page.locator('main').evaluate((el, size) => { el.style.width = size + 'px' }, width)
+      const grid = page.locator('.al-grid')
+      assert.equal(await grid.locator('.al-grid-guides i:visible').count(), tracks)
+      assert.equal(await grid.locator('.al-grid-ruler span:visible').count(), tracks)
+      assert.equal(await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), tracks)
+      const a = await grid.locator('[data-field=a]').boundingBox()
+      const b = await grid.locator('[data-field=b]').boundingBox()
+      if (tracks === 1) assert.ok(b.y >= a.y + a.height)
+      else { compare(a.y, b.y); assert.ok(b.x >= a.x + a.width) }
+    }
+  }
   const rows = render({ rows: 3 }, h(GridItem, { row: 2, rowSpan: 2, subgrid: 'both', medium: 4, large: 4 }, h('span', null, 'Two rows')))
   await page.setContent('<style>' + css + '</style>' + rows)
   const cell = await page.locator('.al-grid-item').evaluate(el => {

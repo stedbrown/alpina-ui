@@ -195,14 +195,14 @@
     "css": 1344
   },
   "grid": {
-    "js": 2752,
+    "js": 3328,
     "lazy": 0,
-    "css": 2240
+    "css": 2496
   },
   "grid-overlay": {
-    "js": 2304,
+    "js": 2688,
     "lazy": 0,
-    "css": 2368
+    "css": 2624
   },
   "hover-card": {
     "js": 1856,

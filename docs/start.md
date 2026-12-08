@@ -1,6 +1,6 @@
 # Getting started
 
-Alpina UI 1.0.0-rc.7 includes 97 installable React component entries and five copyable pages. The package contains ESM modules, TypeScript declarations, stylesheets and editable source. The Start and Swiss guides are also available in German, French and Italian. The address form provides field labels and error messages in all four Swiss national languages.
+Alpina UI 1.0.0-rc.8 includes 98 installable React component entries and six copyable pages. The package contains ESM modules, TypeScript declarations, stylesheets and editable source. The Start and Swiss guides are also available in German, French and Italian. The address form provides field labels and error messages in all four Swiss national languages.
 
 <!-- alpina-download -->
 
@@ -16,7 +16,7 @@ In a React 18.2 or 19 project with Node.js 20 or later, install the package from
 npm install alpina-ui@next
 ```
 
-The portal also hosts each release as an archive with its SHA‑512 digest. The URL pins the exact version in your lockfile: `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.7.tgz`. If you downloaded the archive first, run `npm install ./alpina-ui-1.0.0-rc.7.tgz` in the directory that contains it. Import the CSS once at your application entry point. The JavaScript modules can also run during server rendering.
+The portal also hosts each release as an archive with its SHA‑512 digest. The URL pins the exact version in your lockfile: `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.8.tgz`. If you downloaded the archive first, run `npm install ./alpina-ui-1.0.0-rc.8.tgz` in the directory that contains it. Import the CSS once at your application entry point. The JavaScript modules can also run during server rendering.
 
 ```tsx
 import "alpina-ui/styles.css"
@@ -96,6 +96,8 @@ export function Attachments() {
 ```
 
 ## Runtime and accessibility
+
+Use `alpina search accounting table` to find a component and its copy command. Run `alpina create my-studio` to start a page. In Grid studio you can arrange a headline, issue and text, preview different widths and download a working React component. Save the project file to continue later. [Open Grid studio](https://alpinaui.com/blocks/grid-studio/)
 
 The Next.js 16 example renders two public sample invoices at `/invoices/[id]` with Cache Components enabled. The page supplies IDs with `generateStaticParams()`, awaits the route params on the server and passes the matching data to `InvoiceDocument`. A small client component owns the print button. For private invoices, read and authorize the request on the server behind a Suspense boundary. [Invoice route](https://github.com/stedbrown/alpina-ui/tree/main/integrations/next-app-router/app/invoices) · [Next.js routing](https://nextjs.org/docs/app/api-reference/functions/generate-static-params)
 

@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { readFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { transform } from 'esbuild'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 
@@ -89,8 +94,91 @@ try {
   const quote = await download
   assert.equal(quote.suggestedFilename(), 'studio-annual-quote.txt')
   assert.match(await readFile(await quote.path(), 'utf8'), /Billing interval: annual\nTotal per year: .*490/)
+  await open('grid-studio', 'Grid studio')
+  const cover = main.getByRole('region', { name: 'Composition preview' })
+  assert.equal(await cover.locator('[data-field="title"] h2').evaluate(el => getComputedStyle(el).whiteSpace), 'pre-line')
+  assert.equal(await cover.locator('[data-field="issue"]').evaluate(el => getComputedStyle(el).borderBlockStartWidth), '4px')
+  await main.getByLabel('Layout', { exact: true }).selectOption('Index')
+  const title = 'Studio «A» {"é"} & <B>'
+  await main.getByLabel('Headline').fill(title)
+  await main.getByRole('button', { name: 'Paper', exact: true }).click()
+  const preview = main.getByRole('region', { name: 'Composition preview' })
+  await preview.getByRole('heading', { name: title }).waitFor()
+  await main.getByText('Edit grid areas', { exact: true }).click()
+  const editor = main.getByRole('form', { name: 'Edit grid areas' })
+  await editor.getByLabel('Small', { exact: true }).fill('title title\nissue')
+  await editor.getByRole('button', { name: 'Apply grid' }).click()
+  assert.match(await editor.getByRole('alert').innerText(), /equally wide/)
+  assert.equal(await main.getByLabel('Layout', { exact: true }).inputValue(), 'Index')
+  await editor.getByLabel('Small', { exact: true }).fill('series issue\ntitle title\nnote place')
+  await editor.getByLabel('Medium').fill('')
+  await editor.getByRole('button', { name: 'Apply grid' }).press('Enter')
+  assert.equal(await editor.getByRole('status').innerText(), 'Layout applied.')
+  assert.equal(await main.getByLabel('Layout', { exact: true }).inputValue(), 'Custom')
+  await main.getByRole('switch', { name: 'Show grid' }).check()
+  for (const [width, columns] of [[360, 2], [720, 2], [1080, 5]]) {
+    await main.getByRole('button', { name: width + ' px' }).click()
+    assert.equal(await preview.locator('.al-grid-guides i:visible').count(), columns)
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  const sourceDownload = page.waitForEvent('download')
+  await main.getByRole('link', { name: 'Download React component' }).click()
+  const file = await sourceDownload
+  assert.equal(file.suggestedFilename(), 'Composition.tsx')
+  const source = await readFile(await file.path(), 'utf8')
+  await main.getByText('View React source', { exact: true }).click()
+  assert.equal(await main.locator('pre code').textContent(), source)
+  const results = fileURLToPath(new URL('../test-results/', import.meta.url))
+  await mkdir(results, { recursive: true })
+  const temp = await mkdtemp(path.join(results, 'composition-'))
+  try {
+    const module = path.join(temp, 'component.mjs')
+    // A browser bundler consumes this CSS import. Bare Node renders the same TSX without it.
+    const stylesheet = "import 'alpina-ui/styles.css'"
+    assert.ok(source.split('\n').includes(stylesheet))
+    await writeFile(module, (await transform(source.replace(stylesheet, ''), { loader: 'tsx', jsx: 'automatic', format: 'esm' })).code)
+    const { default: Composition } = await import(pathToFileURL(module).href)
+    const exported = renderToStaticMarkup(createElement(Composition))
+    const same = await preview.evaluate((proof, html) => {
+      const article = new DOMParser().parseFromString(html, 'text/html').querySelector('article')
+      const shape = el => ({
+        surface: el.dataset.surface, areas: ['s', 'm', 'l'].map(size =>
+          el.firstElementChild.style.getPropertyValue('--al-areas-' + size)),
+        fields: [...el.querySelectorAll('[data-field]')].map(field =>
+          [field.dataset.field, field.dataset.rule, field.firstElementChild.dataset.role, field.textContent]),
+      })
+      return JSON.stringify(shape(article)) === JSON.stringify(shape(proof.querySelector('article')))
+    }, exported)
+    assert.ok(same, 'The downloaded React component reproduces the edited proof')
+  } finally { await rm(temp, { recursive: true, force: true }) }
+  await main.getByText('Save or open an editable project', { exact: true }).click()
+  const saving = page.waitForEvent('download')
+  await main.getByRole('link', { name: 'Save editable project' }).click()
+  const saved = await saving
+  assert.equal(saved.suggestedFilename(), 'composition.alpina.json')
+  const data = await readFile(await saved.path())
+  await page.reload()
+  await main.getByText('Save or open an editable project', { exact: true }).click()
+  const upload = main.getByLabel('Open project file')
+  const uploadProject = buffer => upload.setInputFiles({ name: 'draft.json', mimeType: 'application/json', buffer })
+  await uploadProject(data)
+  await preview.getByRole('heading', { name: title }).waitFor()
+  assert.equal(await main.getByLabel('Layout', { exact: true }).inputValue(), 'Custom')
+  await uploadProject(Buffer.from('{"version":42}'))
+  await main.getByRole('alert').waitFor()
+  assert.equal(await main.getByLabel('Headline').inputValue(), title)
+  await main.getByLabel('Interface language').selectOption('it')
+  assert.equal(await main.getAttribute('lang'), 'it')
+  assert.equal(await main.getByLabel('Titolo').inputValue(), title)
+  assert.equal(await main.getByLabel('Disposizione', { exact: true }).inputValue(), 'Custom')
+  assert.ok(await main.getByRole('link', { name: 'Scarica componente React' }).isVisible())
+  assert.match(await main.getByRole('alert').innerText(), /Scegli un file/)
+  await main.getByText('Personalizza le celle della griglia', { exact: true }).click()
+  await main.getByLabel('Piccola', { exact: true }).fill('title')
+  await main.getByRole('button', { name: 'Applica griglia' }).click()
+  assert.match(await main.getByRole('form').getByRole('alert').innerText(), /Ogni riga/)
   assert.deepEqual(errors, [])
-  console.log('Login, dashboard, account settings and pricing passed 390 px, landmarks, sign-in, settings, filtering, sorting and quote download checks.')
+  console.log('Verified mobile blocks, editable grid areas and the downloaded React composition.')
 } finally {
   await browser.close()
 }

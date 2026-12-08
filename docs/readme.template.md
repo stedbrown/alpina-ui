@@ -16,6 +16,10 @@ The live poster lets you set type size and tracking, operate a print queue, comp
 
 ## Install in 30 seconds
 
+Compose a cover, spread or index in Grid studio. Edit the headline, choose the paper and preview the layout at three widths. Download the React component or save your project to continue later. [Open Grid studio]({{SITE}}/blocks/grid-studio/)
+
+To build your own studio with Node.js 22.12 or later, run `npm exec --package=alpina-ui@next -- alpina create my-studio`.
+
 In an existing React 18.2 or 19 app, install the package from npm and import the stylesheet once.
 
 ```sh

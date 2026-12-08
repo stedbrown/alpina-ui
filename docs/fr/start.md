@@ -1,6 +1,6 @@
 # Premiers pas
 
-Alpina UI 1.0.0-rc.7 comprend 97 composants React installables et cinq pages à copier. Le paquet fournit les modules ESM, les déclarations TypeScript, les feuilles de style et les sources modifiables. Les guides de démarrage et des interfaces suisses existent aussi en français, allemand et italien. Le formulaire d’adresse fournit libellés et messages d’erreur dans les quatre langues nationales.
+Alpina UI 1.0.0-rc.8 comprend 98 composants React installables et six pages à copier. Le paquet fournit les modules ESM, les déclarations TypeScript, les feuilles de style et les sources modifiables. Les guides de démarrage et des interfaces suisses existent aussi en français, allemand et italien. Le formulaire d’adresse fournit libellés et messages d’erreur dans les quatre langues nationales.
 
 <!-- alpina-download -->
 
@@ -16,7 +16,7 @@ Dans un projet React 18.2 ou 19 utilisant Node.js 20 ou ultérieur, installez le
 npm install alpina-ui@next
 ```
 
-Le portail propose aussi chaque version sous forme d’archive avec son empreinte SHA‑512. L’URL fixe la version exacte dans le fichier de verrouillage : `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.7.tgz`. Si vous avez téléchargé l’archive, exécutez `npm install ./alpina-ui-1.0.0-rc.7.tgz` dans son répertoire. Importez le CSS une seule fois au point d’entrée de l’application. Les modules JavaScript peuvent aussi s’exécuter côté serveur.
+Le portail propose aussi chaque version sous forme d’archive avec son empreinte SHA‑512. L’URL fixe la version exacte dans le fichier de verrouillage : `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.8.tgz`. Si vous avez téléchargé l’archive, exécutez `npm install ./alpina-ui-1.0.0-rc.8.tgz` dans son répertoire. Importez le CSS une seule fois au point d’entrée de l’application. Les modules JavaScript peuvent aussi s’exécuter côté serveur.
 
 ```tsx
 import "alpina-ui/styles.css"
@@ -96,6 +96,8 @@ export function Attachments() {
 ```
 
 ## Exécution et accessibilité
+
+Utilisez `alpina search tableau comptable` pour trouver un composant et sa commande de copie. Lancez `alpina create mon-studio` pour créer une page. Dans Grid studio, disposez le titre, le numéro et le texte, vérifiez la composition à différentes largeurs et téléchargez le composant React. Enregistrez le fichier du projet pour reprendre le travail plus tard. [Ouvrir Grid studio](https://alpinaui.com/blocks/grid-studio/)
 
 L’exemple Next.js 16 affiche deux factures publiques sous `/invoices/[id]` avec Cache Components. La page fournit les identifiants via `generateStaticParams()`, attend les paramètres côté serveur et transmet les données à `InvoiceDocument`. Un petit composant client gère l’impression. Pour les factures privées, lisez et autorisez la requête côté serveur derrière une limite Suspense. [Route des factures](https://github.com/stedbrown/alpina-ui/tree/main/integrations/next-app-router/app/invoices) · [Routage Next.js](https://nextjs.org/docs/app/api-reference/functions/generate-static-params)
 

@@ -33,6 +33,16 @@ export function Blocks() {
   </>
 }
 
+// The browser runs this immediately after parsing the server-rendered form.
+function prepareBlockControls() {
+  const root = document.querySelector<HTMLElement>('[data-block-preview]')!
+  root.setAttribute('aria-busy', 'true')
+  for (const control of root.querySelectorAll<HTMLElement>(':is(input,select,textarea,button):enabled')) {
+    control.setAttribute('disabled', '')
+    control.dataset.blockPending = ''
+  }
+}
+
 export function BlockPage({ block, preview }: {block: Block; preview: string}) {
   return <>
     <Masthead current="blocks" />
@@ -47,6 +57,7 @@ export function BlockPage({ block, preview }: {block: Block; preview: string}) {
       Sign in with <strong>demo@example.org</strong> and the password <strong>atelier-demo</strong>. The preview checks these sample credentials locally.
     </Typography></GridItem></Grid>}
     <PageRegion id="content" tabIndex={-1} data-block-preview={block.slug} dangerouslySetInnerHTML={{ __html: preview }} />
+    <script dangerouslySetInnerHTML={{ __html: '(' + prepareBlockControls.toString() + ')()' }} />
     <Footer />
   </>
 }

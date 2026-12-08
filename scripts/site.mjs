@@ -95,17 +95,6 @@ function rememberCatalogIntent() {
 }
 const indexIntentScript = '<script>(' + rememberCatalogIntent.toString() + ')()</script>'
 
-// A visitor can see and focus the server-rendered form before its block module arrives.
-function prepareBlockControls() {
-  const root = document.querySelector('[data-block-preview]')
-  root.setAttribute('aria-busy', 'true')
-  for (const control of root.querySelectorAll(':is(input,select,textarea,button):enabled')) {
-    control.disabled = true
-    control.dataset.blockPending = ''
-  }
-}
-const blockPendingScript = '<script>(' + prepareBlockControls.toString() + ')()</script>'
-
 // Keep the proofing layer outside the app root so it works on static and hydrated routes.
 const overlay = render(GridOverlay, { hidden: true, 'data-site-grid': '' })
 function listenForGridShortcut() {
@@ -247,7 +236,7 @@ export async function buildWebsite({ outputDir, guides, guideFiles, guideManifes
     if (options.block) tags.push('<script type="module" src="' + blockJS + '"></script>')
     if (options.filter) tags.push('<script type="module" src="' + filterJS + '"></script>')
     const content = (options.guideBody ? '<template id="translated-guide">' + options.guideBody + '</template>' : '') + (options.app ? render(PageRegion, { id: 'app', 'data-prerendered': options.prerender ? '' : undefined, dangerouslySetInnerHTML: { __html: body } }) + (options.noScript ?? '') + (options.prerender ? indexIntentScript : '') + '<script type="module" src="' + appJS + '"></script>' : body)
-    await output(route + 'index.html', '<!doctype html>\n<html lang="' + (options.language ?? siteMetadata.language) + '" data-al-theme="auto"><head>' + tags.join('\n') + '</head><body data-al-page>' + siteGrid + content + (options.block ? blockPendingScript : '') + '</body></html>')
+    await output(route + 'index.html', '<!doctype html>\n<html lang="' + (options.language ?? siteMetadata.language) + '" data-al-theme="auto"><head>' + tags.join('\n') + '</head><body data-al-page>' + siteGrid + content + '</body></html>')
     paths.push(url)
   }
 

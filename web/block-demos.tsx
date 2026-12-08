@@ -1,6 +1,10 @@
 import type { ReactElement } from 'react'
 
 export const blockDemos: Record<string, () => Promise<ReactElement>> = {
+  async 'grid-studio'() {
+    const { GridStudioBlock } = await import('../blocks/grid-studio.js')
+    return <GridStudioBlock />
+  },
   async 'public-service'() {
     const { PublicServiceBlock } = await import('../blocks/public-service.js')
     return <PublicServiceBlock />

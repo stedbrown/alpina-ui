@@ -256,7 +256,7 @@ export async function buildWebsite({ outputDir, guides, guideFiles, guideManifes
   await page('/icons/', 'Alpina icons', 'Browse original SVG icons for navigation, actions, content and Git workflows. Preview sizes and copy React code.', render(Icons), { icons: true })
   await page('/themes/', 'Theme builder', 'Choose an accent for light and dark, preview it on Alpina components, check text contrast and copy CSS variables.', render(Themes, { html: renderToString(createElement(ThemeBuilder), { identifierPrefix: 'theme-' }) }), { theme: true })
   await page('/principles/', 'Design principles', 'Eight Swiss design decisions demonstrated with working Alpina components and paired examples.', render(Principles))
-  await page('/blocks/', 'Page blocks', 'Copy login, dashboard, account settings, CHF pricing and public service pages with the Alpina CLI.', render(Blocks))
+  await page('/blocks/', 'Page blocks', 'Try the grid studio and create a React project from a complete page with the Alpina CLI.', render(Blocks))
   for (const block of blocks) {
     await page('/blocks/' + block.slug + '/', block.title + ' block', block.detail, render(BlockPage, { block, preview: renderToString(await blockDemos[block.slug]()) }), { block: true })
   }

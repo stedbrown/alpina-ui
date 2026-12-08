@@ -105,13 +105,34 @@ test('add --all copies the union of all registry entries once', async (t) => {
 
 test('list exposes the editable blocks and a block-only add copies the source and notice', async (t) => {
   const { run, destination } = await fixture(t)
-  const names = ['account-settings', 'dashboard', 'login', 'pricing', 'public-service']
+  const names = ['account-settings', 'dashboard', 'grid-studio', 'login', 'pricing', 'public-service']
   const blockNames = names.map(name => 'block/' + name)
   const { stdout } = await run('list')
   assert.ok(stdout.includes('blocks\n  ' + blockNames.join(', ')))
   await run('add', ...blockNames)
   await assertCopies(destination, [...names.map(name => 'blocks/' + name + '.tsx'),
+    'blocks/grid-studio/composition.tsx', 'blocks/grid-studio/field-editor.tsx',
     ...['definition.ts', 'draft.ts', 'form.tsx', 'messages.ts'].map(name => 'blocks/public-service/' + name)])
+})
+
+test('create writes a portable project with its selected block and preserves existing directories', async t => {
+  const { run, cwd } = await fixture(t)
+  const project = path.join(cwd, 'studio')
+  await run('create', 'studio')
+  const manifest = JSON.parse(await readFile(path.join(project, 'package.json'), 'utf8'))
+  assert.equal(manifest.name, 'studio')
+  assert.match(manifest.dependencies['alpina-ui'], /^file:vendor\/alpina-ui-.+\.tgz$/)
+  assert.ok((await stat(path.join(project, manifest.dependencies['alpina-ui'].slice(5)))).size > 0)
+  assert.match(await readFile(path.join(project, 'src/main.tsx'), 'utf8'), /GridStudioBlock/)
+  await assert.rejects(run('create', 'studio'), /Already exists/)
+  const custom = path.join(project, 'src/blocks/grid-studio/composition.tsx')
+  assert.deepEqual(await readFile(custom), await readFile(path.join(root, 'blocks/grid-studio/composition.tsx')))
+  await run('create', 'residence', '--block', 'public-service')
+  assert.match(await readFile(path.join(cwd, 'residence/src/main.tsx'), 'utf8'), /PublicServiceBlock/)
+  assert.ok((await stat(path.join(cwd, 'residence/src/blocks/public-service/form.tsx'))).size > 0)
+  for (const args of [['../outside'], ['bad/name'], ['bad', '--block'], ['bad', '--block', 'unknown']])
+    await assert.rejects(run('create', ...args))
+  assert.deepEqual((await readdir(cwd)).sort(), ['residence', 'studio'])
 })
 
 test('mixed dry run, copy, detection and comparison preserve local block edits', async (t) => {

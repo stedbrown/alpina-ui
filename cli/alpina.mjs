@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const usage = [
   'alpina list',
+  'alpina create <project-name> [--block grid-studio]',
   'alpina mcp',
   'alpina check src/app/page.tsx …',
   'alpina init [--dir components/alpina] [--dry-run]',
@@ -103,6 +104,15 @@ async function run([command, ...args]) {
     return
   }
   const entries = [...registry.items, ...await blockEntries()]
+  if (command === 'create') {
+    const [name, flag, slug = 'grid-studio'] = args
+    if (!(args.length === 1 || (args.length === 3 && flag === '--block'))) throw new Error(usage)
+    const block = entries.find(item => item.name === 'block/' + slug)
+    if (!block) throw new Error('Unknown block: ' + slug)
+    const { createProject } = await import('./create-project.mjs')
+    await createProject(root, name, block)
+    return
+  }
   if (command === 'list' && !args.length) {
     for (const group of new Set(entries.map((item) => item.group))) {
       console.log(

@@ -16,6 +16,8 @@ The live poster lets you set type size and tracking, operate a print queue, comp
 
 ## Install in 30 seconds
 
+**Try the development preview.** [Grid studio]({{SITE}}/blocks/grid-studio/) turns an editable cover, spread or index into a React component. Change its type, paper and column arrangement, then download the TSX. With the CLI built from this branch, run `alpina create my-studio` to start a complete project.
+
 In an existing React 18.2 or 19 app, install the package from npm and import the stylesheet once.
 
 ```sh

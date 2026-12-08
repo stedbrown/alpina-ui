@@ -196,13 +196,13 @@
   },
   "grid": {
     "stage": "Stable",
-    "changed": "2026-11-25",
-    "source": "b26f25eba07fb551bb16"
+    "changed": "2026-12-08",
+    "source": "707e54b1b7abb3dc05a8"
   },
   "grid-overlay": {
     "stage": "Stable",
-    "changed": "2026-11-25",
-    "source": "918534ad3572decd90a0"
+    "changed": "2026-12-08",
+    "source": "da06979d6dddfb175d57"
   },
   "hover-card": {
     "stage": "Stable",

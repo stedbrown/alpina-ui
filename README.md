@@ -17,6 +17,8 @@ The live poster lets you set type size and tracking, operate a print queue, comp
 
 ## Install in 30 seconds
 
+**Try the development preview.** [Grid studio](https://alpinaui.com/blocks/grid-studio/) turns an editable cover, spread or index into a React component. Change its type, paper and column arrangement, then download the TSX. With the CLI built from this branch, run `alpina create my-studio` to start a complete project.
+
 In an existing React 18.2 or 19 app, install the package from npm and import the stylesheet once.
 
 ```sh
@@ -48,6 +50,8 @@ To own the source, run `npx --no-install alpina add button`. To copy a complete 
 
 **On `main`, not yet on npm**
 
+- Grid accepts named field matrices for small, medium and large containers.
+- `alpina create my-studio` builds an editable Vite and TypeScript project from Grid studio or any installed page block.
 - BarChart, LineChart, Sparkline, ChartTable, GridOverlay and UidInput join the 1.x compatibility guarantee.
 - Charts accept `locale` for their default labels in the four national languages and English.
 - Calendar lets people jump to a month and a year from two menus.
@@ -78,7 +82,7 @@ To own the source, run `npx --no-install alpina add button`. To copy a complete 
 
 ## Component directory
 
-98 installable component entries and 5 copyable page blocks.
+98 installable component entries and 6 copyable page blocks.
 
 | Category | Entries |
 | --- | --- |
@@ -87,7 +91,7 @@ To own the source, run `npx --no-install alpina add button`. To copy a complete 
 | Swiss (16) | [AhvInput](https://alpinaui.com/docs/components/ahv-input/) · [Calendar](https://alpinaui.com/docs/components/calendar/) · [CantonCombobox](https://alpinaui.com/docs/components/canton-combobox/) · [CantonSelect](https://alpinaui.com/docs/components/canton-select/) · [CurrencyCHF](https://alpinaui.com/docs/components/currency-chf/) · [DatePicker](https://alpinaui.com/docs/components/date-picker/) · [IbanInput](https://alpinaui.com/docs/components/iban-input/) · [LocaleSelect](https://alpinaui.com/docs/components/locale-select/) · [MultilingualField](https://alpinaui.com/docs/components/multilingual-field/) · [PhoneInput](https://alpinaui.com/docs/components/phone-input/) · [QrBillScanner](https://alpinaui.com/docs/components/qr-bill-scanner/) · [SwissAddressForm](https://alpinaui.com/docs/components/swiss-address-form/) · [SwissDate](https://alpinaui.com/docs/components/swiss-date/) · [SwissLocalityCombobox](https://alpinaui.com/docs/components/swiss-locality-combobox/) · [SwissPostalCodeInput](https://alpinaui.com/docs/components/swiss-postal-code-input/) · [UidInput](https://alpinaui.com/docs/components/uid-input/) |
 | Documents (3) | [InvoiceDocument](https://alpinaui.com/docs/components/invoice-document/) · [Letter](https://alpinaui.com/docs/components/letter/) · [SwissQrBill](https://alpinaui.com/docs/components/swiss-qr-bill/) |
 | Charts (5) | [BarChart](https://alpinaui.com/docs/components/bar-chart/) · [ChartTable](https://alpinaui.com/docs/components/chart-table/) · [Chart](https://alpinaui.com/docs/components/chart/) · [LineChart](https://alpinaui.com/docs/components/line-chart/) · [Sparkline](https://alpinaui.com/docs/components/sparkline/) |
-| Page blocks (5) | [Account settings](https://alpinaui.com/blocks/account-settings/) · [Dashboard](https://alpinaui.com/blocks/dashboard/) · [Login](https://alpinaui.com/blocks/login/) · [Pricing](https://alpinaui.com/blocks/pricing/) · [Public service](https://alpinaui.com/blocks/public-service/) |
+| Page blocks (6) | [Account settings](https://alpinaui.com/blocks/account-settings/) · [Dashboard](https://alpinaui.com/blocks/dashboard/) · [Grid studio](https://alpinaui.com/blocks/grid-studio/) · [Login](https://alpinaui.com/blocks/login/) · [Pricing](https://alpinaui.com/blocks/pricing/) · [Public service](https://alpinaui.com/blocks/public-service/) |
 
 ## Alpina and shadcn/ui
 

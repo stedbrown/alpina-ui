@@ -24,6 +24,22 @@ try {
     return route.fulfill({ path: fileURLToPath(new URL('.' + file, site)) })
   })
   const main = page.getByRole('main')
+  // Hold the entry off the network while the server-rendered form is already visible.
+  let resume
+  const held = new Promise(resolve => { resume = resolve })
+  const blockEntry = origin + '/assets/block-preview-*.js'
+  await page.route(blockEntry, async route => { await held; await route.fallback() })
+  await page.goto(origin + '/blocks/grid-studio/', { waitUntil: 'commit' })
+  const language = main.getByLabel('Interface language')
+  await page.locator('[data-block-preview][aria-busy="true"]').waitFor()
+  assert.ok(await language.isDisabled())
+  assert.ok(await main.getByLabel('Headline').isDisabled())
+  const selecting = language.selectOption('it')
+  resume()
+  await selecting
+  await main.getByLabel('Disposizione', { exact: true }).waitFor()
+  assert.equal(await main.getAttribute('lang'), 'it')
+  await page.unroute(blockEntry)
   async function open(slug, title) {
     await page.goto(origin + '/blocks/' + slug + '/')
     await main.getByRole('heading', { level: 1, name: title, exact: true }).waitFor()

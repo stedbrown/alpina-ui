@@ -1,5 +1,11 @@
 # Upgrading Alpina UI
 
+## Version 1.0.0-rc.8
+
+Create an editable React project from any of the six page blocks with `npm exec --package=alpina-ui@next -- alpina create my-studio`. Grid studio lets you set type, draw responsive grids and export a React component. Switch between English and Italian, or save a project file to reopen later. [Open Grid studio](https://alpinaui.com/blocks/grid-studio/)
+
+Grid supports separate field matrices at three container widths. GridItem adds section rules and hairlines, and Typography preserves deliberate line breaks. The CLI finds components by task in five languages. This candidate also updates charts, the calendar and Swiss formatting. [Changelog](../CHANGELOG.md) · [Candidate archive](https://alpinaui.com/alpina-ui-1.0.0-rc.8.tgz) · [SHA-512 digest](https://alpinaui.com/alpina-ui-1.0.0-rc.8.tgz.sha512)
+
 ## Version 1.0.0-rc.7
 
 Install with `npm install alpina-ui@next`, or pin the [candidate archive](https://alpinaui.com/alpina-ui-1.0.0-rc.7.tgz) and verify its [SHA-512 digest](https://alpinaui.com/alpina-ui-1.0.0-rc.7.tgz.sha512). The homepage now runs real components, and the theme builder sets a separate dark accent and shares a theme by its address. [Homepage](https://alpinaui.com/) · [Theme builder](https://alpinaui.com/themes/)

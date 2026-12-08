@@ -1,0 +1,38 @@
+export type StudioLocale = 'en' | 'it'
+
+export const messages = {
+  en: {
+    intro: 'Choose a layout and edit the headline. The preview updates as you type.',
+    download: 'Download React component', preview: 'Composition preview', width: 'Preview width',
+    fluid: 'Fluid', guides: 'Show grid', code: 'View React source', layout: 'Layout',
+    layouts: { Cover: 'Cover · headline first', Split: 'Split · two columns', Index: 'Index · issue first', Custom: 'Custom grid' },
+    surface: 'Paper and ink', surfaces: { accent: 'Signal', paper: 'Paper', ink: 'Ink' },
+    fields: { title: 'Headline', series: 'Series', issue: 'Issue', place: 'Edition line', note: 'Description' },
+    lineBreak: 'Press Enter to start a new line.', language: 'Interface language', areas: 'Edit grid areas',
+    areaHelp: 'Each word names a field. Each line is one row. Repeat a word to span adjacent cells. A dot leaves a cell empty.',
+    tokens: 'Use series, issue, title, note and place. Leave a larger size blank to reuse the previous layout.',
+    small: 'Small', medium: 'Medium · 36rem', large: 'Large · 54rem', apply: 'Apply grid', applied: 'Layout applied.',
+    invalidAreas: 'Check that every row is equally wide, every field is rectangular and every size contains series, issue, title, note and place.',
+    project: 'Save or open an editable project', saveHelp: 'Save this file to reopen your work in Grid studio. Download the React component to use the design in an app.',
+    save: 'Save editable project', open: 'Open project file', opening: 'Opening project…', opened: 'Opened',
+    invalidFile: 'Choose a version 1 Grid studio JSON file with a valid layout, surface and all five text fields.',
+    copy: 'Copy code', copied: 'Copied', manual: 'Code selected. Use the browser’s copy command.',
+  },
+  it: {
+    intro: 'Scegli una disposizione e modifica il titolo. L’anteprima si aggiorna mentre scrivi.',
+    download: 'Scarica componente React', preview: 'Anteprima della pagina', width: 'Larghezza anteprima',
+    fluid: 'Automatica', guides: 'Mostra griglia', code: 'Vedi il codice React', layout: 'Disposizione',
+    layouts: { Cover: 'Copertina · titolo in primo piano', Split: 'Doppia colonna', Index: 'Indice · numero in primo piano', Custom: 'Griglia personalizzata' },
+    surface: 'Carta e inchiostro', surfaces: { accent: 'Rosso', paper: 'Carta', ink: 'Inchiostro' },
+    fields: { title: 'Titolo', series: 'Collana', issue: 'Numero', place: 'Edizione', note: 'Descrizione' },
+    lineBreak: 'Premi Invio per scegliere dove andare a capo.', language: 'Lingua dei comandi', areas: 'Personalizza le celle della griglia',
+    areaHelp: 'Ogni parola indica un campo e ogni riga una fila di celle. Ripeti una parola per unire celle vicine. Un punto lascia la cella vuota.',
+    tokens: 'Usa title (titolo), series (collana), issue (numero), note (descrizione) e place (edizione). Lascia vuota una misura più grande per ereditare la disposizione precedente.',
+    small: 'Piccola', medium: 'Media · 36rem', large: 'Grande · 54rem', apply: 'Applica griglia', applied: 'Griglia applicata.',
+    invalidAreas: 'Ogni riga deve avere lo stesso numero di celle. I campi devono formare rettangoli. Includi title, series, issue, note e place in ogni misura.',
+    project: 'Salva o riapri un progetto modificabile', saveHelp: 'Salva questo file per riprendere il lavoro in Grid studio. Scarica il componente React per usare la pagina in un’app.',
+    save: 'Salva progetto modificabile', open: 'Apri file di progetto', opening: 'Apertura in corso…', opened: 'Progetto aperto',
+    invalidFile: 'Scegli un file JSON di Grid studio versione 1 con una griglia valida, una superficie e tutti e cinque i campi di testo.',
+    copy: 'Copia codice', copied: 'Copiato', manual: 'Codice selezionato. Usa il comando Copia del browser.',
+  },
+}

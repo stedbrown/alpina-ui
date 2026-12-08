@@ -5,7 +5,7 @@
 
 Open-source React components built on the Swiss typographic grid. Compose forms, tables and charts with a four-pixel rhythm, a measured type scale and one red accent.
 
-[![CI](https://github.com/stedbrown/alpina-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/stedbrown/alpina-ui/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-222222)](LICENSE) [![Package version](https://img.shields.io/badge/version-1.0.0--rc.7-eb0000)](CHANGELOG.md) [![npm](https://img.shields.io/npm/v/alpina-ui/next?label=npm%20next&color=222222)](https://www.npmjs.com/package/alpina-ui) [![GitHub release](https://img.shields.io/github/v/release/stedbrown/alpina-ui?include_prereleases&label=release&color=222222)](https://github.com/stedbrown/alpina-ui/releases)
+[![CI](https://github.com/stedbrown/alpina-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/stedbrown/alpina-ui/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-222222)](LICENSE) [![Package version](https://img.shields.io/badge/version-1.0.0--rc.8-eb0000)](CHANGELOG.md) [![npm](https://img.shields.io/npm/v/alpina-ui/next?label=npm%20next&color=222222)](https://www.npmjs.com/package/alpina-ui) [![GitHub release](https://img.shields.io/github/v/release/stedbrown/alpina-ui?include_prereleases&label=release&color=222222)](https://github.com/stedbrown/alpina-ui/releases)
 
 [Live site](https://alpinaui.com/) · [Start here](https://alpinaui.com/start-here/) · [Documentation](https://alpinaui.com/docs/) · [Designer kit](https://alpinaui.com/kit/) · [Design principles](https://alpinaui.com/principles/) · [Changelog](CHANGELOG.md) · [API stability](docs/api-stability.md)
 
@@ -17,7 +17,9 @@ The live poster lets you set type size and tracking, operate a print queue, comp
 
 ## Install in 30 seconds
 
-**Try the development preview.** [Grid studio](https://alpinaui.com/blocks/grid-studio/) turns an editable cover, spread or index into a React component. Change its type, paper and column arrangement, then download the TSX. With the CLI built from this branch, run `alpina create my-studio` to start a complete project.
+Compose a cover, spread or index in Grid studio. Edit the headline, choose the paper and preview the layout at three widths. Download the React component or save your project to continue later. [Open Grid studio](https://alpinaui.com/blocks/grid-studio/)
+
+To build your own studio with Node.js 22.12 or later, run `npm exec --package=alpina-ui@next -- alpina create my-studio`.
 
 In an existing React 18.2 or 19 app, install the package from npm and import the stylesheet once.
 
@@ -25,7 +27,7 @@ In an existing React 18.2 or 19 app, install the package from npm and import the
 npm install alpina-ui@next
 ```
 
-Each release is also hosted as an archive with its SHA-512 digest: `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.7.tgz`.
+Each release is also hosted as an archive with its SHA-512 digest: `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.8.tgz`.
 
 ```tsx
 import { Button, CurrencyCHF } from 'alpina-ui'
@@ -42,34 +44,17 @@ To own the source, run `npx --no-install alpina add button`. To copy a complete 
 
 | Channel | Version | Install |
 | --- | --- | --- |
-| npm `next` | 1.0.0-rc.7 | `npm install alpina-ui@next` |
-| Checksummed archive | 1.0.0-rc.7 | `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.7.tgz` |
-| `main` branch | Changes after 1.0.0-rc.7 | Live on [alpinaui.com](https://alpinaui.com/) before the next release |
+| npm `next` | 1.0.0-rc.8 | `npm install alpina-ui@next` |
+| Checksummed archive | 1.0.0-rc.8 | `npm install https://alpinaui.com/alpina-ui-1.0.0-rc.8.tgz` |
+| `main` branch | Changes after 1.0.0-rc.8 | Live on [alpinaui.com](https://alpinaui.com/) before the next release |
 
 91 component entries are Stable and covered by the 1.x compatibility policy. 7 remain Beta while their [review](docs/beta-review.md) collects device, printing and assistive-technology evidence. [Component status](https://alpinaui.com/status/) · [API stability](docs/api-stability.md)
 
-**On `main`, not yet on npm**
-
-- GridItem accepts section rules and hairlines, and Typography can preserve authored line breaks.
-- `alpina search` finds components by name or task in five languages.
-- Grid accepts named field matrices for small, medium and large containers.
-- `alpina create my-studio` builds an editable Vite and TypeScript project from Grid studio or any installed page block.
-- BarChart, LineChart, Sparkline, ChartTable, GridOverlay and UidInput join the 1.x compatibility guarantee.
-- Charts accept `locale` for their default labels in the four national languages and English.
-- Calendar lets people jump to a month and a year from two menus.
-- UidInput and `isSwissUid` accept a UID typed with spaces, such as CHE 109 322 551.
-- The MCP server adds `check_design` and the CLI adds `alpina check`.
-- SwissLocalityCombobox finds a locality by postcode, locality or municipality name and returns its political municipality, BFS number and canton.
-- Progress accepts `showLabel` to print its label and current value above the bar, as a percentage or through `formatValue`.
-- Command closes and returns focus before it runs `onSelect`, so an action that moves focus to a heading or field keeps it there.
-- A numeric heading or display that holds CurrencyCHF or SwissDate keeps its width inside a row of Stack or a grid track.
-- The packaged swisstopo directory adds the political municipality and its BFS number to each locality.
-
 **Recent releases**
 
+- **1.0.0-rc.8** · 8 December 2026 · 14 changes
 - **1.0.0-rc.7** · 26 November 2026 · 5 changes
 - **1.0.0-rc.6** · 25 November 2026 · 4 changes
-- **1.0.0-rc.5** · 25 November 2026 · 3 changes
 
 [Full changelog](CHANGELOG.md) · [GitHub releases](https://github.com/stedbrown/alpina-ui/releases)
 

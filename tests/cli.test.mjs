@@ -112,6 +112,7 @@ test('list exposes the editable blocks and a block-only add copies the source an
   await run('add', ...blockNames)
   await assertCopies(destination, [...names.map(name => 'blocks/' + name + '.tsx'),
     'blocks/grid-studio/composition.tsx', 'blocks/grid-studio/field-editor.tsx', 'blocks/grid-studio/project-file.tsx',
+    'blocks/grid-studio/messages.ts',
     ...['definition.ts', 'draft.ts', 'form.tsx', 'messages.ts'].map(name => 'blocks/public-service/' + name)])
 })
 

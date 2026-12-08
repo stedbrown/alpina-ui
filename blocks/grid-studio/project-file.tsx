@@ -4,6 +4,8 @@ import { useRef, useState } from 'react'
 import { Collapsible, Field, Input, Stack, TextLink, Typography, type ResponsiveGridFields } from 'alpina-ui'
 import { initialCopy, layouts, validateCompositionFields, type Copy, type Layout, type Surface } from './composition.js'
 
+import { messages, type StudioLocale } from './messages.js'
+
 export interface StudioProject {
   layout: Layout | 'Custom'
   custom?: ResponsiveGridFields
@@ -47,38 +49,37 @@ function readProject(text: string): StudioProject {
   return { layout: data.layout as StudioProject['layout'], surface: data.surface, copy, custom }
 }
 
-export function ProjectFile({ project, onOpen }: { project: StudioProject; onOpen: (project: StudioProject) => void }) {
+export function ProjectFile({ project, onOpen, locale }: { locale: StudioLocale; project: StudioProject; onOpen: (project: StudioProject) => void }) {
+  const msg = messages[locale]
   const request = useRef(0)
-  const [status, setStatus] = useState('')
-  const [error, setError] = useState('')
+  const [status, setStatus] = useState<'idle' | 'opening' | 'opened' | 'invalid'>('idle')
+  const [filename, setFilename] = useState('')
   const document = JSON.stringify({ format: 'alpina-grid-studio', version: 1, ...project }, null, 2) + '\n'
   async function open(file: File) {
     const current = ++request.current
-    setError('')
-    setStatus('Opening project…')
+    setStatus('opening')
     try {
       const next = readProject(await file.text())
       if (current !== request.current) return
       onOpen(next)
-      setStatus('Opened ' + file.name + '.')
-    } catch (reason) {
+      setFilename(file.name)
+      setStatus('opened')
+    } catch {
       if (current !== request.current) return
-      setStatus('')
-      setError(reason instanceof SyntaxError ? 'The file contains invalid JSON.' :
-        reason instanceof Error ? reason.message : 'The project could not be read.')
+      setStatus('invalid')
     }
   }
-  return <Collapsible summary="Project file"><Stack gap={3} align="start">
-    <Typography variant="caption">Save your text, surface and grid areas to continue editing here or on another computer.</Typography>
+  return <Collapsible summary={msg.project}><Stack gap={3} align="start">
+    <Typography variant="caption">{msg.saveHelp}</Typography>
     <TextLink variant="action" download="composition.alpina.json"
-      href={'data:application/json;charset=utf-8,' + encodeURIComponent(document)}>Save editable project</TextLink>
-    <Field label="Open project file">{control => <Input {...control} type="file" accept=".json,application/json"
+      href={'data:application/json;charset=utf-8,' + encodeURIComponent(document)}>{msg.save}</TextLink>
+    <Field label={msg.open}>{control => <Input {...control} type="file" accept=".json,application/json"
       onChange={event => {
         const file = event.currentTarget.files?.[0]
         event.currentTarget.value = ''
         if (file) void open(file)
       }} />}</Field>
-    {error && <Typography role="alert">{error}</Typography>}
-    <Typography variant="caption" role="status">{status}</Typography>
+    {status === 'invalid' && <Typography role="alert">{msg.invalidFile}</Typography>}
+    <Typography variant="caption" role="status">{status === 'opening' ? msg.opening : status === 'opened' ? msg.opened + ' ' + filename + '.' : ''}</Typography>
   </Stack></Collapsible>
 }

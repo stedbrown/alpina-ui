@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 
 const demos = {
+  'grid-studio': { props: ' initialLocale={navigator.language.toLowerCase().startsWith("it") ? "it" : "en"}' },
   login: {
     props: ' initialEmail="demo@example.org" workspaceName="Demo studio" onSignIn={({ email, password }) => {\n' +
       '      if (email !== "demo@example.org" || password !== "atelier-demo") throw new Error("Invalid demo credentials")\n    }}',

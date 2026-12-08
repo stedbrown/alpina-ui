@@ -17,10 +17,10 @@ The second command previews a mixed selection. Its destination contains the bloc
 
 ## Start a project
 
-In an installation containing the new CLI, run the following commands with npm and Node.js 22.12 or later.
+Start from an empty directory with npm and Node.js 22.12 or later.
 
 ```sh
-npx --no-install alpina create my-studio
+npm exec --package=alpina-ui@next -- alpina create my-studio
 cd my-studio
 npm install
 npm run dev
@@ -28,9 +28,9 @@ npm run dev
 
 The default project opens Grid studio. Use `alpina create my-ledger --block dashboard` to start with a different block. The project includes Vite, strict TypeScript, the editable block, self-hosted fonts and the exact Alpina package in `vendor/`. Project creation works offline. The first install needs the other npm dependencies. Run `npm run build` to typecheck and produce the production site in `dist/`.
 
-Grid studio lets you edit five text fields, choose a composition and surface, inspect its column guides and preview it at a fixed width. Open **Edit grid areas** to draw a different matrix for each container size. Apply the grid to check its rectangles and field names. **Download TSX** produces a standalone React component that uses the public Alpina grid. The **React source** disclosure includes a copy action. [Open Grid studio](https://alpinaui.com/blocks/grid-studio/)
+Grid studio lets you edit five text fields, choose a composition and surface, inspect its column guides and preview it at a fixed width. Open **Edit grid areas** to draw a different matrix for each container size. Apply the grid to check its rectangles and field names. **Download React component** produces a standalone React component that uses the public Alpina grid. The **View React source** disclosure includes a copy action. [Open Grid studio](https://alpinaui.com/blocks/grid-studio/)
 
-To continue editing a composition later, open **Project file** and save it. The JSON includes the text, surface and applied grid areas. Open it in another copy of Grid studio to restore the composition. Files are read on the device.
+To continue editing a composition later, open **Save or open an editable project** and save it. The JSON includes the text, surface and applied grid areas. Open it in another copy of Grid studio to restore the composition. Files are read on the device.
 
 ## Find a component by task
 

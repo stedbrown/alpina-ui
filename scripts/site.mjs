@@ -95,6 +95,19 @@ function rememberCatalogIntent() {
 }
 const indexIntentScript = '<script>(' + rememberCatalogIntent.toString() + ')()</script>'
 
+// The parser has finished the form. Remove this bootstrap before React owns its markup.
+function prepareBlockControls() {
+  const script = document.currentScript
+  const root = script.parentElement
+  root.setAttribute('aria-busy', 'true')
+  for (const control of root.querySelectorAll(':is(input,select,textarea,button):enabled')) {
+    control.disabled = true
+    control.dataset.blockPending = ''
+  }
+  script.remove()
+}
+const blockPendingScript = '<script>(' + prepareBlockControls.toString() + ')()</script>'
+
 // Keep the proofing layer outside the app root so it works on static and hydrated routes.
 const overlay = render(GridOverlay, { hidden: true, 'data-site-grid': '' })
 function listenForGridShortcut() {
@@ -258,7 +271,8 @@ export async function buildWebsite({ outputDir, guides, guideFiles, guideManifes
   await page('/principles/', 'Design principles', 'Eight Swiss design decisions demonstrated with working Alpina components and paired examples.', render(Principles))
   await page('/blocks/', 'Page blocks', 'Try the grid studio and create a React project from a complete page with the Alpina CLI.', render(Blocks))
   for (const block of blocks) {
-    await page('/blocks/' + block.slug + '/', block.title + ' block', block.detail, render(BlockPage, { block, preview: renderToString(await blockDemos[block.slug]()) }), { block: true })
+    const preview = renderToString(await blockDemos[block.slug]()) + blockPendingScript
+    await page('/blocks/' + block.slug + '/', block.title + ' block', block.detail, render(BlockPage, { block, preview }), { block: true })
   }
   await page('/examples/', 'Example projects', 'Try workshop registration, invoice review, a bilingual studio address book and a client directory built with Alpina UI.', render(Examples, { directoryStory: await renderGuide((await readFile('docs/directory.md', 'utf8')).replace(/^#+ /gm, heading => '#' + heading)) }))
   await page('/docs/components/', 'Component index', 'Find a React component by name, task or category and open its preview, source code and API.', render(ComponentDirectory), { filter: true })

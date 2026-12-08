@@ -140,6 +140,8 @@ type Span4 = 1 | 2 | 3 | 4
 type Span8 = Span4 | 5 | 6 | 7 | 8
 type Span12 = Span8 | 9 | 10 | 11 | 12
 export interface GridItemProps extends HTMLAttributes<HTMLDivElement> {
+  /** A typographic rule aligned with this field. Its ink follows the local surface. */
+  rule?: 'hairline' | 'section'
   /** Apply position and subgrid to a single child, such as Card. */
   asChild?: boolean
   /** Group several items into one beat of the parent grid’s entrance sequence. */
@@ -158,6 +160,7 @@ export interface GridItemProps extends HTMLAttributes<HTMLDivElement> {
 export const GridItem = forwardRef<HTMLDivElement, GridItemProps>(function GridItem(
   {
     start,
+    rule,
     asChild = false,
     entranceStep,
     field,
@@ -181,6 +184,7 @@ export const GridItem = forwardRef<HTMLDivElement, GridItemProps>(function GridI
       className={('al-grid-item ' + className).trim()}
       data-entrance-step={entranceStep}
       data-field={field}
+      data-rule={rule}
       data-subgrid={subgrid}
       style={
         {

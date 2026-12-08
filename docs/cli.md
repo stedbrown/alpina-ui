@@ -30,6 +30,19 @@ The default project opens Grid studio. Use `alpina create my-ledger --block dash
 
 Grid studio lets you edit five text fields, choose a composition and surface, inspect its column guides and preview it at a fixed width. Open **Edit grid areas** to draw a different matrix for each container size. Apply the grid to check its rectangles and field names. **Download TSX** produces a standalone React component that uses the public Alpina grid. The **React source** disclosure includes a copy action. [Open Grid studio](https://alpinaui.com/blocks/grid-studio/)
 
+To continue editing a composition later, open **Project file** and save it. The JSON includes the text, surface and applied grid areas. Open it in another copy of Grid studio to restore the composition. Files are read on the device.
+
+## Find a component by task
+
+The installed CLI searches the same offline vocabulary as the catalog's MCP server. Use English, German, French, Italian or Romansh. The first result includes its copy command and documentation link.
+
+```sh
+alpina search tabella contabile
+alpina search "boîte de dialogue" --json
+```
+
+The JSON array includes each component's name, group, summary, package import path, documentation URL and copy command. An empty array means no components matched.
+
 ## Copy the public service form
 
 `alpina add block/public-service` copies a service definition and the workflow, translated copy and draft storage it uses. The default definition collects personal details and a Swiss postal address for a residence certificate. Residents can attach files, revisit any step and review the complete request. [Try the public service form](https://alpinaui.com/blocks/public-service/)

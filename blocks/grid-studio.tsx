@@ -6,6 +6,7 @@ import {
   Textarea, TextLink, ToggleGroup, Typography, type ResponsiveGridFields,
 } from 'alpina-ui'
 import { FieldEditor } from './grid-studio/field-editor.js'
+import { ProjectFile } from './grid-studio/project-file.js'
 import {
   CompositionPreview, compositionSource, initialCopy, labels, layouts, type Copy, type Layout, type Surface,
 } from './grid-studio/composition.js'
@@ -22,7 +23,7 @@ export interface GridStudioBlockProps {
   initialContent?: Partial<Copy>
 }
 
-export function GridStudioBlock({ initialLayout = 'Cover', initialSurface = 'accent', initialContent }: GridStudioBlockProps = {}) {
+export function GridStudioBlock({ initialLayout = 'Cover', initialSurface = 'paper', initialContent }: GridStudioBlockProps = {}) {
   const [layout, setLayout] = useState<Layout | 'Custom'>(initialLayout)
   const [custom, setCustom] = useState<ResponsiveGridFields>()
   const [editorVersion, setEditorVersion] = useState(0)
@@ -40,13 +41,13 @@ export function GridStudioBlock({ initialLayout = 'Cover', initialSurface = 'acc
   }
 
   return <Grid as="main" width="site" space="section" align="start">
-    <GridItem medium={5} large={8}>
+    <GridItem medium={5} large={8} rule="section">
       <Stack gap={2}>
         <Typography as="h1" variant="display">Grid studio</Typography>
         <Typography measure="narrow">Compose a responsive editorial page and take its React source into your project.</Typography>
       </Stack>
     </GridItem>
-    <GridItem medium={3} large={4}>
+    <GridItem medium={3} large={4} rule="section">
       <TextLink variant="action" href={download} download="Composition.tsx">Download TSX ↓</TextLink>
     </GridItem>
     <GridItem medium={8} large={8}>
@@ -62,6 +63,13 @@ export function GridStudioBlock({ initialLayout = 'Cover', initialSurface = 'acc
         <Collapsible summary="React source">
           <CodeBlock code={source} label="Composition.tsx" />
         </Collapsible>
+        <ProjectFile project={{ layout, custom, surface, copy }} onOpen={project => {
+          setCustom(project.custom)
+          setLayout(project.layout)
+          setSurface(project.surface)
+          setCopy(project.copy)
+          setEditorVersion(version => version + 1)
+        }} />
       </Stack>
     </GridItem>
     <GridItem medium={8} large={4}>
@@ -81,8 +89,8 @@ export function GridStudioBlock({ initialLayout = 'Cover', initialSurface = 'acc
           <FieldEditor key={editorVersion} fields={fields} onApply={next => { setCustom(next); setLayout('Custom') }} />
         </Collapsible>
         {textFields.map(field => <Field key={field} label={labels[field]}>{control =>
-          field === 'note'
-            ? <Textarea {...control} value={copy[field]} onChange={event => edit(field, event.target.value)} />
+          field === 'note' || field === 'title'
+            ? <Textarea {...control} rows={field === 'title' ? 2 : 3} value={copy[field]} onChange={event => edit(field, event.target.value)} />
             : <Input {...control} value={copy[field]} onChange={event => edit(field, event.target.value)} />
         }</Field>)}
       </Stack>

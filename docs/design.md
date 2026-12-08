@@ -66,6 +66,8 @@ Give `Grid` a `fields` object to set a reading layout for a narrow column and a 
 
 Rows follow their content. Set `rows` for equal tracks when every size has that row count. Add `guides` or `ruler` to inspect the active matrix. A single array still stacks the fields on small screens. For user-editable layouts, `defineGridFields(fields)` returns the supplied object on success and throws a `TypeError` for invalid matrices. [Try Grid studio](https://alpinaui.com/blocks/grid-studio/)
 
+Use `<GridItem rule="section">` to mark the start of a section on the same axis as the text below. A `hairline` separates peer entries. Both take their color from the local ink. For an intentionally set title, `<Typography as="h2" variant="poster" preserveLines>{'Open\nform'}</Typography>` keeps the break between the words while allowing longer lines to reflow.
+
 ### Choose the typeface
 
 Alpina's default uses the installed Helvetica Neue, Helvetica or Arial. To use the same grotesque across Windows, Android and Apple devices, import the optional Inter font sheet alongside the component styles. Inter's tall lowercase letters stay legible at the 12 px caption size. Its variable weight axis covers the 400, 600 and 650 weights in Alpina's hierarchy. Table cells, CHF amounts and Swiss dates request tabular figures so changing a digit preserves its column width. [Inter project](https://rsms.me/inter/)

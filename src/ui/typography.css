@@ -172,3 +172,4 @@ address.al-type { font-style: normal; }
   text-wrap: wrap;
 }
 .al-type[data-tracking='custom'] { letter-spacing: var(--al-type-tracking); }
+.al-type[data-preserve-lines] { white-space: pre-line; overflow-wrap: anywhere; }

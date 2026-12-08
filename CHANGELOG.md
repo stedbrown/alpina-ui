@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Public API** GridItem accepts section rules and hairlines, and Typography can preserve authored line breaks. Grid studio uses both for an asymmetric cover with a red issue number and ruled publication details. Editable project files reopen on another device.
+- **Public API** `alpina search` finds components by name or task in five languages. Add `--json` for ranked, machine-readable results with import paths and copy commands.
+
 - **Public API** Grid accepts named field matrices for small, medium and large containers. Validate editable areas with `defineGridFields`. Existing presets and single matrices keep their layout. Grid studio lets you design a responsive page, edit its text and export the composition as React source.
 - **Public API** `alpina create my-studio` builds an editable Vite and TypeScript project from Grid studio or any installed page block. The project carries the exact Alpina archive used to create it.
 

@@ -30,6 +30,8 @@ function wordMeasure(text: string) {
   return Math.ceil(longest * 100) / 100
 }
 export interface TypographyProps extends HTMLAttributes<HTMLElement> {
+  /** Honor explicitly authored line breaks while allowing text to wrap at narrower widths. */
+  preserveLines?: boolean
   as?: 'span' | 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'output' | 'address'
   /** IDs of the controls contributing to a calculated output. */
   htmlFor?: string
@@ -47,6 +49,7 @@ export interface TypographyProps extends HTMLAttributes<HTMLElement> {
 export const Typography = forwardRef<HTMLElement, TypographyProps>(function Typography(
   {
     as: Element = 'p',
+    preserveLines,
     variant = 'body',
     measure,
     numeric = false,
@@ -77,6 +80,7 @@ export const Typography = forwardRef<HTMLElement, TypographyProps>(function Typo
       ? numberText(props.children) : props.children,
     className: ('al-type ' + className).trim(),
     'data-role': variant,
+    'data-preserve-lines': preserveLines || undefined,
     'data-tone': tone,
     'data-tracking': typeof tracking === 'number' ? 'custom' : tracking,
     'data-measure': measure,

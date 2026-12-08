@@ -97,6 +97,8 @@ export function Attachments() {
 
 ## Esecuzione e accessibilità
 
+Nella versione di sviluppo, `alpina search tabella contabile` trova il componente e il comando per copiarlo. Con `alpina create mio-studio` puoi partire da una pagina completa. Grid studio ti permette di disporre titolo, numero e testo sulla griglia, verificare le righe alle diverse larghezze e scaricare il componente React. Per riprendere il lavoro in seguito, salva il file del progetto. [Apri Grid studio](https://alpinaui.com/blocks/grid-studio/)
+
 L’esempio Next.js 16 mostra due fatture pubbliche su `/invoices/[id]` con Cache Components. La pagina fornisce gli ID con `generateStaticParams()`, attende i parametri della rotta sul server e passa i dati a `InvoiceDocument`. Un piccolo componente client gestisce la stampa. Per fatture private leggi e autorizza la richiesta sul server dentro un confine Suspense. [Rotta delle fatture](https://github.com/stedbrown/alpina-ui/tree/main/integrations/next-app-router/app/invoices) · [Routing Next.js](https://nextjs.org/docs/app/api-reference/functions/generate-static-params)
 
 Tre progetti eseguibili verificano una Server Action Next.js, link React Router e un modulo React Hook Form con schema Zod. Ciascuno comprende una build di produzione e un test nel browser. [Progetti e istruzioni](https://github.com/stedbrown/alpina-ui/tree/main/integrations)

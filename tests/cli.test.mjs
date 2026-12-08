@@ -111,7 +111,7 @@ test('list exposes the editable blocks and a block-only add copies the source an
   assert.ok(stdout.includes('blocks\n  ' + blockNames.join(', ')))
   await run('add', ...blockNames)
   await assertCopies(destination, [...names.map(name => 'blocks/' + name + '.tsx'),
-    'blocks/grid-studio/composition.tsx', 'blocks/grid-studio/field-editor.tsx',
+    'blocks/grid-studio/composition.tsx', 'blocks/grid-studio/field-editor.tsx', 'blocks/grid-studio/project-file.tsx',
     ...['definition.ts', 'draft.ts', 'form.tsx', 'messages.ts'].map(name => 'blocks/public-service/' + name)])
 })
 
@@ -133,6 +133,19 @@ test('create writes a portable project with its selected block and preserves exi
   for (const args of [['../outside'], ['bad/name'], ['bad', '--block'], ['bad', '--block', 'unknown']])
     await assert.rejects(run('create', ...args))
   assert.deepEqual((await readdir(cwd)).sort(), ['residence', 'studio'])
+})
+
+test('search exposes ranked multilingual results with import paths and copy commands', async t => {
+  const { run } = await fixture(t)
+  const first = JSON.parse((await run('search', 'tabella', 'contabile', '--json')).stdout)[0]
+  assert.equal(first.name, 'data-table')
+  assert.equal(first.importPath, 'alpina-ui/ui/data-table')
+  assert.equal(first.command, 'alpina add data-table')
+  assert.equal(first.documentation, new URL('docs/components/data-table/', registry.homepage).href)
+  assert.match((await run('search', 'boite de dialgoue')).stdout, /^dialog \(interactive\)/)
+  assert.deepEqual(JSON.parse((await run('search', '--json', 'zzzzzzzzzzz')).stdout), [])
+  await assert.rejects(run('search', '--json'))
+  await assert.rejects(run('search', 'dialog', '--unknown'))
 })
 
 test('mixed dry run, copy, detection and comparison preserve local block edits', async (t) => {

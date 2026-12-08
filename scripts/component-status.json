@@ -197,12 +197,12 @@
   "grid": {
     "stage": "Stable",
     "changed": "2026-12-08",
-    "source": "707e54b1b7abb3dc05a8"
+    "source": "05566df6364550839b65"
   },
   "grid-overlay": {
     "stage": "Stable",
     "changed": "2026-12-08",
-    "source": "da06979d6dddfb175d57"
+    "source": "a23366392ea729573279"
   },
   "hover-card": {
     "stage": "Stable",
@@ -326,13 +326,13 @@
   },
   "prose": {
     "stage": "Stable",
-    "changed": "2026-11-26",
-    "source": "f517785170ef7d7bbf21"
+    "changed": "2026-12-08",
+    "source": "493516a58a06944c164d"
   },
   "qr-bill-scanner": {
     "stage": "Beta",
-    "changed": "2026-11-26",
-    "source": "83b894528fafc94eaecf"
+    "changed": "2026-12-08",
+    "source": "cd0b2c1bbbf26b13c6ff"
   },
   "questionnaire": {
     "stage": "Stable",
@@ -401,13 +401,13 @@
   },
   "steps": {
     "stage": "Stable",
-    "changed": "2026-11-26",
-    "source": "c95ac053d17b399bddee"
+    "changed": "2026-12-08",
+    "source": "f19ffcd0bfc77fc6f285"
   },
   "swiss-address-form": {
     "stage": "Stable",
-    "changed": "2026-11-26",
-    "source": "5e8ba223c28476a76cd4"
+    "changed": "2026-12-08",
+    "source": "b084b51359a7bd808204"
   },
   "swiss-date": {
     "stage": "Stable",
@@ -481,8 +481,8 @@
   },
   "typography": {
     "stage": "Stable",
-    "changed": "2026-11-26",
-    "source": "c3837b59506a52ce55bc"
+    "changed": "2026-12-08",
+    "source": "27a4a59f212bfc7da3d2"
   },
   "uid-input": {
     "stage": "Stable",

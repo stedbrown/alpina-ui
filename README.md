@@ -50,6 +50,8 @@ To own the source, run `npx --no-install alpina add button`. To copy a complete 
 
 **On `main`, not yet on npm**
 
+- GridItem accepts section rules and hairlines, and Typography can preserve authored line breaks.
+- `alpina search` finds components by name or task in five languages.
 - Grid accepts named field matrices for small, medium and large containers.
 - `alpina create my-studio` builds an editable Vite and TypeScript project from Grid studio or any installed page block.
 - BarChart, LineChart, Sparkline, ChartTable, GridOverlay and UidInput join the 1.x compatibility guarantee.

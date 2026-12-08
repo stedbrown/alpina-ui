@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { Button, Field, Stack, Textarea, Typography, defineGridFields, type ResponsiveGridFields } from 'alpina-ui'
-import { labels } from './composition.js'
+import { Button, Field, Stack, Textarea, Typography, type ResponsiveGridFields } from 'alpina-ui'
+import { validateCompositionFields } from './composition.js'
 
 const sizes = { small: 'Small', medium: 'Medium · 36rem', large: 'Large · 54rem' }
 const breakpoints = ['small', 'medium', 'large'] as const
@@ -17,14 +17,11 @@ export function FieldEditor({ fields, onApply }: { fields: ResponsiveGridFields;
     event.preventDefault()
     try {
       const rows = (text: string) => text.trim().split(/\r?\n/).map(row => row.trim())
-      const next = defineGridFields({
+      const next = validateCompositionFields({
         small: rows(draft.small),
         ...(draft.medium.trim() && { medium: rows(draft.medium) }),
         ...(draft.large.trim() && { large: rows(draft.large) }),
       })
-      const actual = new Set(next.small.join(' ').split(/\s+/).filter(field => field !== '.'))
-      if (actual.size !== Object.keys(labels).length || Object.keys(labels).some(name => !actual.has(name)))
-        throw new Error('Include series, issue, title, note and place in each layout.')
       onApply(next)
       setError('')
       setMessage('Layout applied.')

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const usage = [
   'alpina list',
+  'alpina search <name or task> [--json]',
   'alpina create <project-name> [--block grid-studio]',
   'alpina mcp',
   'alpina check src/app/page.tsx …',
@@ -87,6 +88,21 @@ async function run([command, ...args]) {
     return
   }
   if (command === '--version') return console.log(registry.version)
+  if (command === 'search') {
+    const terms = args.filter(arg => arg !== '--json')
+    if (terms.some(term => term.startsWith('-')) || !terms.join(' ').trim()) throw new Error(usage)
+    const { searchComponents } = await import('./search-components.mjs')
+    const hits = searchComponents(registry.items, terms.join(' ')).map(({ name, group, summary }) => ({
+      name, group, summary, importPath: registry.name + '/' + group + '/' + name,
+      documentation: new URL('docs/components/' + name + '/', registry.homepage).href,
+      command: 'alpina add ' + name,
+    }))
+    if (args.includes('--json')) return console.log(JSON.stringify(hits, null, 2))
+    if (!hits.length) return console.log('No matching components. Run alpina list to browse the catalog.')
+    for (const hit of hits) console.log(hit.name + ' (' + hit.group + ') — ' + hit.summary)
+    console.log('\n' + hits[0].command + '\n' + hits[0].documentation)
+    return
+  }
   if (command === 'mcp' && !args.length) {
     const { serveCatalog } = await import('./mcp.mjs')
     return serveCatalog(root, registry)

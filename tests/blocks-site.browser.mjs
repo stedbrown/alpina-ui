@@ -95,6 +95,9 @@ try {
   assert.equal(quote.suggestedFilename(), 'studio-annual-quote.txt')
   assert.match(await readFile(await quote.path(), 'utf8'), /Billing interval: annual\nTotal per year: .*490/)
   await open('grid-studio', 'Grid studio')
+  const cover = main.getByRole('region', { name: 'Composition preview' })
+  assert.equal(await cover.locator('[data-field="title"] h2').evaluate(el => getComputedStyle(el).whiteSpace), 'pre-line')
+  assert.equal(await cover.locator('[data-field="issue"]').evaluate(el => getComputedStyle(el).borderBlockStartWidth), '4px')
   await main.getByLabel('Layout', { exact: true }).selectOption('Index')
   const title = 'Studio «A» {"é"} & <B>'
   await main.getByLabel('Headline').fill(title)
@@ -142,12 +145,28 @@ try {
         surface: el.dataset.surface, areas: ['s', 'm', 'l'].map(size =>
           el.firstElementChild.style.getPropertyValue('--al-areas-' + size)),
         fields: [...el.querySelectorAll('[data-field]')].map(field =>
-          [field.dataset.field, field.firstElementChild.dataset.role, field.textContent]),
+          [field.dataset.field, field.dataset.rule, field.firstElementChild.dataset.role, field.textContent]),
       })
       return JSON.stringify(shape(article)) === JSON.stringify(shape(proof.querySelector('article')))
     }, exported)
     assert.ok(same, 'The downloaded React component reproduces the edited proof')
   } finally { await rm(temp, { recursive: true, force: true }) }
+  await main.getByText('Project file', { exact: true }).click()
+  const saving = page.waitForEvent('download')
+  await main.getByRole('link', { name: 'Save editable project' }).click()
+  const saved = await saving
+  assert.equal(saved.suggestedFilename(), 'composition.alpina.json')
+  const data = await readFile(await saved.path())
+  await page.reload()
+  await main.getByText('Project file', { exact: true }).click()
+  const upload = main.getByLabel('Open project file')
+  const uploadProject = buffer => upload.setInputFiles({ name: 'draft.json', mimeType: 'application/json', buffer })
+  await uploadProject(data)
+  await preview.getByRole('heading', { name: title }).waitFor()
+  assert.equal(await main.getByLabel('Layout', { exact: true }).inputValue(), 'Custom')
+  await uploadProject(Buffer.from('{"version":42}'))
+  await main.getByRole('alert').waitFor()
+  assert.equal(await main.getByLabel('Headline').inputValue(), title)
   assert.deepEqual(errors, [])
   console.log('Verified mobile blocks, editable grid areas and the downloaded React composition.')
 } finally {

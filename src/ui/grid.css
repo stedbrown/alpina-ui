@@ -59,6 +59,13 @@
   max-inline-size: 100rem;
   margin-inline: auto;
 }
+.al-grid-item[data-rule] {
+  border-block-start: 1px solid currentColor;
+  padding-block-start: var(--al-space-2);
+}
+.al-grid-item[data-rule='section'] {
+  border-block-start-width: var(--al-unit);
+}
 .al-grid[data-align='start'] { align-items: start; }
 .al-grid[data-align='center'] { align-items: center; }
 .al-grid[data-align='end'] { align-items: end; }
